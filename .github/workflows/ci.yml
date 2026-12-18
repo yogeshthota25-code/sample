@@ -1,0 +1,21 @@
+
+ci.yml
+100%
+name: Text file CI
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  text-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y diffutils
+      - name: Run text file test
+        run: diff -u --strip-trailing-cr tests/expected.txt project.txt
+Displaying ci.yml.Previous
